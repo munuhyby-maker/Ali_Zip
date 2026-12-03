@@ -1,20 +1,30 @@
-name: Build Windows 32-bit EXE
+name: Build EXE Fast
+
 on: [push]
+
 jobs:
   build:
-    runs-on: windows-latest
+  # نستخدم إصدار ويندوز أسرع وخفيف
+    runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python 3.8 (32-bit)
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.8.10'
           architecture: 'x86'
-      - name: Install PyInstaller
-        run: pip install pyinstaller
-      - name: Build EXE
-        run: pyinstaller --onefile --noconsole zip_manager.py
-      - name: Upload EXE
+
+      - name: Upgrade pip and install PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: Build EXE with PyInstaller
+        run: pyinstaller --onefile --noconsole --clean zip_manager.py
+
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: UltraLight-Archiver-32bit
