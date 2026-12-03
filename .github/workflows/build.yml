@@ -7,10 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile 32-bit EXE with MinGW
         run: |
-          i686-w64-mingw32-g++ main.cpp -o UltraLight_Archiver.exe -mwindows -static -static-libgcc -static-libstdc++ -s
+          g++ main.cpp -o UltraLight_Archiver.exe -mwindows -static -static-libgcc -static-libstdc++ -s
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: UltraLight-Archiver-Native-32bit
           path: UltraLight_Archiver.exe
-
