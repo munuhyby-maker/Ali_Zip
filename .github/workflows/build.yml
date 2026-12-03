@@ -1,0 +1,21 @@
+name: Build Windows 32-bit EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.8 (32-bit)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.8.10'
+          architecture: 'x86'
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build EXE
+        run: pyinstaller --onefile --noconsole zip_manager.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltraLight-Archiver-32bit
+          path: dist/zip_manager.exe
